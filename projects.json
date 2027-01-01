@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T09:01:58Z",
-  "count": 39,
+  "updated_at": "2027-01-01T14:10:13Z",
+  "count": 40,
   "projects": [
     {
       "slug": "ha-mytnb",
@@ -544,6 +544,20 @@
       "link": "https://github.com/Atsukio/ha-sarawak-energy-tariffs",
       "linkLabel": "GitHub →",
       "repo": "Atsukio/ha-sarawak-energy-tariffs",
+      "stars": 0,
+      "last_pushed": "2026-10-14",
+      "added_at": "2027-01-01"
+    },
+    {
+      "slug": "waqi-station-uploader",
+      "name": "WAQI Station Uploader",
+      "category": "energy",
+      "tag": "WAQI",
+      "author": "Jonathan Chung (Atsukio)",
+      "description": "Allows using any aqi entity on home assistant to submit their information to the WAQI website.",
+      "link": "https://github.com/Atsukio/waqi-station-uploader",
+      "linkLabel": "GitHub →",
+      "repo": "Atsukio/waqi-station-uploader",
       "stars": 0,
       "last_pushed": "2026-10-14",
       "added_at": "2027-01-01"
