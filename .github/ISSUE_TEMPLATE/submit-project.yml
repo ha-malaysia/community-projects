@@ -57,11 +57,11 @@ body:
     validations:
       required: true
 
-  - type: textarea
+  - type: input
     id: description
     attributes:
-      label: Short Description (1–2 sentences)
-      description: Briefly explain what it does for Home Assistant users in Malaysia.
+      label: Short Description (max 140 characters)
+      description: Briefly explain what it does for Home Assistant users in Malaysia (max 140 characters).
       placeholder: "e.g. Custom integration to track..."
     validations:
       required: true

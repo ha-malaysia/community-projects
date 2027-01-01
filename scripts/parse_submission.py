@@ -136,7 +136,13 @@ def main() -> int:
     tag = sections.get("short tag (1–2 words)", "") or sections.get("short tag (1-2 words)", "")
     tag = tag.strip()
     author = sections.get("author / maintainer name", "").strip() or issue_author
-    description = re.sub(r"\s+", " ", sections.get("short description (1–2 sentences)", "") or sections.get("short description (1-2 sentences)", "")).strip()
+    description = re.sub(
+        r"\s+",
+        " ",
+        sections.get("short description (max 140 characters)", "")
+        or sections.get("short description (1–2 sentences)", "")
+        or sections.get("short description (1-2 sentences)", ""),
+    ).strip()
 
     missing = [
         label
@@ -160,8 +166,8 @@ def main() -> int:
     if not category:
         return fail(f"Unrecognized category `{category_raw}`. Please select one of the dropdown categories.")
 
-    if len(description) > 280:
-        return fail(f"Short description is {len(description)} characters (maximum is 280). Please keep it to 1–2 concise sentences.")
+    if len(description) > 140:
+        return fail(f"Short description is {len(description)} characters (maximum is 140). Please keep it concise.")
 
     data = json.loads(PROJECTS_FILE.read_text(encoding="utf-8"))
     projects = data.get("projects", [])

@@ -104,8 +104,8 @@ def main() -> int:
             errors.append(f"{prefix}: last_pushed '{last_pushed}' must be YYYY-MM-DD or null")
 
         desc = item.get("description", "")
-        if isinstance(desc, str) and len(desc) > 280:
-            errors.append(f"{prefix}: description exceeds 280 characters ({len(desc)})")
+        if isinstance(desc, str) and len(desc) > 140:
+            errors.append(f"{prefix}: description exceeds 140 characters ({len(desc)})")
 
     if errors:
         for err in errors:
