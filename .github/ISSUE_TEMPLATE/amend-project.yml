@@ -1,0 +1,51 @@
+name: Request Project Amendment / Update
+description: Update details (name, description, category, tag, URL) or request removal for an already-listed project.
+title: "Amend Project: "
+labels: ["project-amendment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Need to update an existing listing on **Home Assistant Malaysia**? Fill in the details below and a maintainer will review and apply the change.
+
+  - type: input
+    id: existing_project
+    attributes:
+      label: Existing Project Name or URL
+      description: Paste the current project name or GitHub/guide URL listed in the directory.
+      placeholder: "e.g. https://github.com/username/repo-name"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: fields_to_update
+    attributes:
+      label: Fields to Update
+      options:
+        - label: Project Name
+        - label: Short Description (max 140 characters)
+        - label: Directory Category
+        - label: Short Tag (1–2 words)
+        - label: Author / Maintainer Name
+        - label: Repository / Guide URL
+        - label: Remove from Directory
+
+  - type: textarea
+    id: updated_details
+    attributes:
+      label: Updated Details
+      description: Provide the new value(s) clearly (keep any updated description within 140 characters).
+      placeholder: |
+        e.g.
+        Short Description: Updated 1-line summary...
+        Tag: Energy
+    validations:
+      required: true
+
+  - type: input
+    id: notes
+    attributes:
+      label: Additional Notes (optional)
+      placeholder: "e.g. Repo was renamed or transferred"
+    validations:
+      required: false
