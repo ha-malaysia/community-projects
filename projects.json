@@ -540,7 +540,7 @@
       "category": "energy",
       "tag": "Energy, Integration",
       "author": "Jonathan Atsukio Chung (Atsukio)",
-      "description": "A custom integration that prices your electricity usage with the tiered Sarawak Energy domestic tariff (Tariff D). You give it any cumulative kWh sensor. It counts your usage for the current billing cycle and shows your current tier, rate and estimated bill.",
+      "description": "A custom integration that prices your electricity usage with the tiered Sarawak Energy domestic tariff (Tariff D).",
       "link": "https://github.com/Atsukio/ha-sarawak-energy-tariffs",
       "linkLabel": "GitHub →",
       "repo": "Atsukio/ha-sarawak-energy-tariffs",
