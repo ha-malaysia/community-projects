@@ -1,0 +1,30 @@
+name: Validate projects.json
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "projects.json"
+      - "scripts/**"
+  pull_request:
+    paths:
+      - "projects.json"
+      - "scripts/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate projects.json schema
+        run: python scripts/validate_projects.py

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Browse the Malaysian Projects Directory
+    url: https://home-assistant.my/projects.html
+    about: View all featured Malaysian Home Assistant integrations, cards, add-ons, and guides.
+  - name: Home Assistant Malaysia Community Hub
+    url: https://home-assistant.my
+    about: Join our Facebook Group, Telegram (@HAssMalaysia), and TT Meetups.

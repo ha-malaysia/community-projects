@@ -1,0 +1,102 @@
+name: Process Project Submission
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  submit-project:
+    if: contains(github.event.issue.labels.*.name, 'project-submission') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Parse and validate submission
+        id: parse
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/parse_submission.py
+
+      - name: Comment validation feedback on issue
+        if: steps.parse.outputs.status != 'ok'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          ERR_MSG: ${{ steps.parse.outputs.error }}
+        run: |
+          gh issue comment "$ISSUE_NUM" --body "Thanks for submitting your project! We couldn't prepare a Pull Request automatically yet:
+
+          > ${ERR_MSG}
+
+          Please edit the issue description to fix the above and re-apply the \`project-submission\` label (or wait for a maintainer to help)."
+
+      - name: Validate updated projects.json
+        if: steps.parse.outputs.status == 'ok'
+        run: python scripts/validate_projects.py
+
+      - name: Push branch and open Pull Request for maintainer review
+        if: steps.parse.outputs.status == 'ok'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          SLUG: ${{ steps.parse.outputs.slug }}
+          PROJECT_NAME: ${{ steps.parse.outputs.name }}
+        run: |
+          BRANCH="add-project/${SLUG}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add projects.json
+          git commit -m "Add ${PROJECT_NAME} to community directory (#${ISSUE_NUM})"
+          git push -u origin "$BRANCH" --force
+
+          PR_TITLE="Add project: ${PROJECT_NAME}"
+          PR_BODY=$(cat <<EOF
+          Automated project submission from #${ISSUE_NUM} (submitted by @${ISSUE_AUTHOR}).
+
+          - **Project:** ${PROJECT_NAME}
+          - **Slug:** \`${SLUG}\`
+
+          ### Maintainer Review Checklist
+          - [ ] URL is publicly accessible and safe
+          - [ ] Relevant to Home Assistant users in Malaysia
+          - [ ] Category, tag, and description look accurate
+
+          Closes #${ISSUE_NUM}
+          EOF
+          )
+
+          set +e
+          PR_URL=$(gh pr create --base main --head "$BRANCH" --title "$PR_TITLE" --body "$PR_BODY" 2>&1)
+          PR_EXIT=$?
+          set -e
+
+          if [ "$PR_EXIT" -eq 0 ]; then
+            gh issue comment "$ISSUE_NUM" --body "Thank you for your submission!
+
+          A Pull Request has been created for maintainer review: ${PR_URL}
+
+          Once approved and merged, **${PROJECT_NAME}** will appear live on [home-assistant.my/projects.html](https://home-assistant.my/projects.html)."
+          else
+            COMPARE_URL="https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH}?expand=1"
+            gh issue comment "$ISSUE_NUM" --body "Thank you for your submission! Your entry for **${PROJECT_NAME}** has been validated and prepared on branch \`${BRANCH}\`.
+
+          A maintainer can open and merge the review Pull Request in one click here:
+          ${COMPARE_URL}
+
+          *(Note for org admins: enable **Allow GitHub Actions to create and approve pull requests** in Organization Settings → Actions to open PRs automatically.)*"
+          fi
