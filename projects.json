@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T04:41:14Z",
-  "count": 38,
+  "updated_at": "2027-01-01T09:01:58Z",
+  "count": 39,
   "projects": [
     {
       "slug": "ha-mytnb",
@@ -533,6 +533,20 @@
       "stars": null,
       "last_pushed": null,
       "added_at": "2026-06-01"
+    },
+    {
+      "slug": "ha-sarawak-energy-tariffs",
+      "name": "Sarawak Energy Tariffs",
+      "category": "energy",
+      "tag": "Energy, Integration",
+      "author": "Jonathan Atsukio Chung (Atsukio)",
+      "description": "A custom integration that prices your electricity usage with the tiered Sarawak Energy domestic tariff (Tariff D). You give it any cumulative kWh sensor. It counts your usage for the current billing cycle and shows your current tier, rate and estimated bill.",
+      "link": "https://github.com/Atsukio/ha-sarawak-energy-tariffs",
+      "linkLabel": "GitHub →",
+      "repo": "Atsukio/ha-sarawak-energy-tariffs",
+      "stars": 0,
+      "last_pushed": "2026-10-14",
+      "added_at": "2027-01-01"
     }
   ]
 }
