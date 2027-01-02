@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T14:21:29Z",
-  "count": 40,
+  "updated_at": "2027-01-02T07:25:42Z",
+  "count": 41,
   "projects": [
     {
       "slug": "ha-mytnb",
@@ -561,6 +561,20 @@
       "stars": 0,
       "last_pushed": "2026-10-14",
       "added_at": "2027-01-01"
+    },
+    {
+      "slug": "homeassistant-pbtpay",
+      "name": "PBTPay",
+      "category": "energy",
+      "tag": "Utilities",
+      "author": "Zubir Jamal (zubir2k)",
+      "description": "Unofficial custom integration for PBTPay (Pihak Berkuasa Tempatan) bill portal supporting 98 PBTs nationwide.",
+      "link": "https://github.com/zubir2k/homeassistant-pbtpay",
+      "linkLabel": "GitHub →",
+      "repo": "zubir2k/homeassistant-pbtpay",
+      "stars": 0,
+      "last_pushed": "2027-01-02",
+      "added_at": "2027-01-02"
     }
   ]
 }
