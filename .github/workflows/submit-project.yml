@@ -2,7 +2,7 @@ name: Process Project Submission
 
 on:
   issues:
-    types: [opened, labeled]
+    types: [opened, edited, labeled]
 
 permissions:
   contents: write
@@ -41,7 +41,7 @@ jobs:
 
           > ${ERR_MSG}
 
-          Please edit the issue description to fix the above and re-apply the \`project-submission\` label (or wait for a maintainer to help)."
+          Please edit your issue above (click \`...\` → **Edit**) to fix the above. Once you save your changes, the check will automatically re-run."
 
       - name: Validate updated projects.json
         if: steps.parse.outputs.status == 'ok'
@@ -79,6 +79,14 @@ jobs:
           Closes #${ISSUE_NUM}
           EOF
           )
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url' 2>/dev/null || true)
+          if [ -n "$EXISTING_PR" ]; then
+            gh issue comment "$ISSUE_NUM" --body "Updated Pull Request with your latest edits: ${EXISTING_PR}
+
+          Once approved and merged, **${PROJECT_NAME}** will appear live on [home-assistant.my/projects.html](https://home-assistant.my/projects.html)."
+            exit 0
+          fi
 
           set +e
           PR_URL=$(gh pr create --base main --head "$BRANCH" --title "$PR_TITLE" --body "$PR_BODY" 2>&1)
